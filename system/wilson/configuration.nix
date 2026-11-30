@@ -256,6 +256,8 @@ in {
   };
 
   # ========== SERVICES ========== #
+  services.qemuGuest.enable = true;
+
   services.openssh = {
     enable = true;
     settings = {
