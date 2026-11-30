@@ -1,6 +1,6 @@
 # This is your system's configuration file.
 # Use this to configure your system environment (it replaces /etc/nixos/configuration.nix)
-{ inputs, lib, config, pkgs , hostName, ... }:
+{ inputs, lib, config, pkgs , hostName, modulesPath, ... }:
 let 
   ipAddress = "192.168.1.111";
 in {
@@ -8,6 +8,7 @@ in {
   imports = [
     # Import your generated (nixos-generate-config) hardware configuration
     ./hardware-configuration.nix
+    (modulesPath + "/profiles/qemu-guest.nix")
     ./nvidia.nix
     ../common/nix/mynix.nix
     ./services
